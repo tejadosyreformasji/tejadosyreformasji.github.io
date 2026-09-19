@@ -1,8 +1,75 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import Footer from '@/components/Footer.astro';
 import { business } from '@/data/business';
-const base = import.meta.env.BASE_URL;
+import { siteBase as base } from '@/data/paths';
 ---
-<Layout title={`Privacidad | ${business.name}`} description={`Información de privacidad del sitio web de ${business.name}.`} noindex={true}>
-  <main class="min-h-screen bg-cloud py-16"><article class="container-shell max-w-3xl rounded-2xl bg-white p-7 shadow-sm sm:p-12"><a href={base} class="font-bold text-secondary-dark">← Volver al inicio</a><h1 class="mt-8 text-4xl font-black text-primary-deep">Privacidad</h1><p class="mt-6 leading-relaxed text-muted">Esta web no incluye formularios, cuentas de usuario ni herramientas de analítica o publicidad. El contacto se realiza mediante enlaces externos de teléfono y WhatsApp.</p><h2 class="mt-10 text-2xl font-extrabold text-primary-deep">Contacto por WhatsApp o teléfono</h2><p class="mt-3 leading-relaxed text-muted">Al contactar, los datos que decidas facilitar se utilizarán para atender tu consulta y valorar el trabajo solicitado. WhatsApp aplica sus propias condiciones y política de privacidad al abrir su servicio.</p><h2 class="mt-10 text-2xl font-extrabold text-primary-deep">Cookies</h2><p class="mt-3 leading-relaxed text-muted">Este sitio no instala cookies propias ni integra servicios de seguimiento. Si esta configuración cambia, esta información deberá actualizarse.</p></article></main>
+<Layout title={`Privacidad | ${business.name}`} description={`Información sobre privacidad y protección de datos de ${business.name}.`} noindex={business.legalName === null}>
+  <header class="bg-primary-deep text-white">
+    <div class="container-shell flex min-h-20 items-center justify-between gap-4">
+      <a href={base} class="flex items-center gap-3 font-extrabold"><span class="grid size-10 place-items-center rounded-lg bg-secondary text-sm font-black text-primary-deep">J&amp;I</span>{business.name}</a>
+      <a href={base} class="rounded-lg border border-white/25 px-4 py-2 text-sm font-bold hover:bg-white/10">Volver a la web</a>
+    </div>
+  </header>
+  <main id="contenido" class="bg-cloud py-12 sm:py-16">
+    <article class="container-shell max-w-4xl rounded-2xl bg-white p-7 shadow-sm sm:p-12">
+      <p class="eyebrow">Protección de datos</p>
+      <h1 class="mt-3 text-4xl font-black tracking-tight text-primary-deep sm:text-5xl">Política de privacidad</h1>
+      <p class="mt-4 text-sm text-muted">Última actualización: septiembre de 2026</p>
+
+      <div class="mt-8 rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950"><strong>Información pendiente:</strong> esta política debe completarse antes del lanzamiento definitivo con la identidad jurídica, NIF/CIF y domicilio del responsable del tratamiento. No se inventan esos datos mientras no estén confirmados.</div>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">1. Responsable del tratamiento</h2>
+        <p class="mt-3 leading-relaxed text-muted">El responsable utiliza el nombre comercial <strong>{business.name}</strong>, trabaja en {business.serviceArea} y atiende en el teléfono <a class="font-bold text-primary" href={business.phone.href}>{business.phone.international}</a>. La identidad jurídica completa se incorporará cuando quede confirmada.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">2. Datos que pueden tratarse</h2>
+        <p class="mt-3 leading-relaxed text-muted">Esta web no tiene formularios ni cuentas de usuario. Si contactas por teléfono o WhatsApp, pueden tratarse los datos que facilites voluntariamente: nombre, número de teléfono, contenido de la consulta, dirección o ubicación del trabajo cuando sea necesaria y fotografías o información técnica relacionadas con el servicio solicitado.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">3. Finalidades y base jurídica</h2>
+        <ul class="mt-4 list-disc space-y-3 pl-6 leading-relaxed text-muted">
+          <li>Atender consultas y solicitudes de información.</li>
+          <li>Valorar el trabajo y preparar una propuesta o presupuesto.</li>
+          <li>Mantener las comunicaciones necesarias antes, durante y después de un servicio contratado.</li>
+          <li>Cumplir obligaciones legales, fiscales o de atención de reclamaciones cuando resulten aplicables.</li>
+        </ul>
+        <p class="mt-4 leading-relaxed text-muted">El tratamiento se basa en tu solicitud y en la aplicación de medidas precontractuales, en la ejecución de una relación contractual y, cuando corresponda, en el cumplimiento de obligaciones legales o en tu consentimiento.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">4. Conservación</h2>
+        <p class="mt-3 leading-relaxed text-muted">Los datos se conservarán mientras sean necesarios para atender la consulta o gestionar el trabajo y, posteriormente, durante los plazos exigidos para atender posibles responsabilidades legales. Las consultas que no den lugar a una relación profesional se eliminarán cuando dejen de ser necesarias.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">5. Destinatarios y WhatsApp</h2>
+        <p class="mt-3 leading-relaxed text-muted">No se prevé comunicar datos a terceros salvo obligación legal o cuando sea necesario para prestar el servicio con las garantías correspondientes. Si eliges WhatsApp, la comunicación se realiza mediante un servicio de Meta que aplica sus propias condiciones, puede tratar datos técnicos y puede implicar transferencias internacionales conforme a sus mecanismos legales.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">6. Derechos</h2>
+        <p class="mt-3 leading-relaxed text-muted">Puedes solicitar acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos a través del teléfono publicado, indicando que se trata de una solicitud de protección de datos. Puede solicitarse información para verificar la identidad. También puedes presentar una reclamación ante la <a class="font-bold text-primary underline" href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">7. Seguridad</h2>
+        <p class="mt-3 leading-relaxed text-muted">Se aplicarán medidas razonables para proteger la información frente a pérdida, acceso no autorizado, alteración o divulgación. No envíes por WhatsApp información especialmente sensible que no sea necesaria para valorar o realizar el trabajo.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">8. Cookies y analítica</h2>
+        <p class="mt-3 leading-relaxed text-muted">En su configuración actual, la web no utiliza formularios, analítica, publicidad ni cookies propias. Los enlaces a servicios externos solo se activan cuando la persona usuaria decide abrirlos. Si en el futuro se incorporan herramientas que utilicen cookies, esta política deberá actualizarse y se implementará el mecanismo de información y consentimiento que corresponda.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-extrabold text-primary-deep">9. Cambios en esta política</h2>
+        <p class="mt-3 leading-relaxed text-muted">La política podrá actualizarse para reflejar cambios legales, técnicos o en los servicios. La versión vigente será siempre la publicada en esta página.</p>
+      </section>
+    </article>
+  </main>
+  <Footer />
 </Layout>

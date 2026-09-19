@@ -16,7 +16,7 @@ export const gallery: GalleryItem[] = [
     width: 900,
     height: 1200,
     alt: 'Dos profesionales trabajando sobre una cubierta de chapa',
-    title: 'Trabajo en cubierta',
+    title: 'Instalación de cubierta de chapa',
     category: 'Tejados',
     featured: true,
   },
@@ -25,7 +25,7 @@ export const gallery: GalleryItem[] = [
     width: 1200,
     height: 675,
     alt: 'Cubierta de chapa roja colocada sobre una construcción',
-    title: 'Cubierta terminada',
+    title: 'Cubierta de chapa finalizada',
     category: 'Tejados',
   },
   {
@@ -33,7 +33,7 @@ export const gallery: GalleryItem[] = [
     width: 675,
     height: 1200,
     alt: 'Vista de una cubierta tradicional de teja cerámica',
-    title: 'Trabajo de retejo',
+    title: 'Retejo de cubierta tradicional',
     category: 'Tejados',
   },
   {
@@ -41,7 +41,7 @@ export const gallery: GalleryItem[] = [
     width: 900,
     height: 1200,
     alt: 'Pavimento exterior gris con acabado de piedra',
-    title: 'Acabado de pavimento exterior',
+    title: 'Pavimento exterior acabado piedra',
     category: 'Reformas',
   },
   {
@@ -49,7 +49,7 @@ export const gallery: GalleryItem[] = [
     width: 741,
     height: 1200,
     alt: 'Pavimento exterior en tono terracota junto a una vivienda',
-    title: 'Pavimento exterior',
+    title: 'Pavimento exterior en tono terracota',
     category: 'Reformas',
   },
 ];

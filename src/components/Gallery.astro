@@ -1,23 +1,83 @@
 ---
 import { gallery } from '@/data/gallery';
-const base = import.meta.env.BASE_URL;
+import { siteBase as base } from '@/data/paths';
 ---
 <section id="trabajos" class="section-pad bg-white">
   <div class="container-shell">
-    <p class="eyebrow">Trabajo real</p>
-    <h2 class="section-title">Trabajos realizados</h2>
-    <p class="section-copy">Algunos de nuestros trabajos de reformas, tejados y construcción.</p>
-    <div class="mt-12 grid auto-rows-[16rem] gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {gallery.map((item, index) => (
-        <figure class:list={["group relative overflow-hidden rounded-2xl bg-slate-200", index === 0 && "sm:row-span-2 lg:col-span-1"]}>
-          <img src={`${base}${item.src}`} width={item.width} height={item.height} loading="lazy" alt={item.alt} class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
-          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-deep/95 to-transparent px-5 pb-5 pt-12 text-white">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-secondary">{item.category}</span>
-            <p class="mt-1 text-lg font-extrabold">{item.title}</p>
-          </figcaption>
-        </figure>
-      ))}
+    <div class="flex items-end justify-between gap-5">
+      <div>
+        <p class="eyebrow">Trabajo real</p>
+        <h2 class="section-title">Trabajos realizados</h2>
+        <p class="section-copy">Fotografías reales de trabajos de cubiertas y reformas realizados por el negocio.</p>
+      </div>
+      <div class="hidden shrink-0 gap-2 sm:flex" aria-label="Controles del carrusel">
+        <button type="button" class="grid size-12 place-items-center rounded-full border border-slate-300 bg-white text-2xl font-bold text-primary transition hover:border-secondary hover:bg-cloud disabled:cursor-not-allowed disabled:opacity-35" aria-label="Ver fotografía anterior" aria-controls="work-carousel" data-carousel-prev>←</button>
+        <button type="button" class="grid size-12 place-items-center rounded-full border border-slate-300 bg-white text-2xl font-bold text-primary transition hover:border-secondary hover:bg-cloud disabled:cursor-not-allowed disabled:opacity-35" aria-label="Ver fotografía siguiente" aria-controls="work-carousel" data-carousel-next>→</button>
+      </div>
     </div>
-    <p class="mt-5 text-sm text-muted">Todas las fotografías de esta sección corresponden a trabajos facilitados por el negocio.</p>
+    <div class="relative mt-12" data-carousel>
+      <div id="work-carousel" class="carousel-track flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4" tabindex="0" aria-label="Carrusel de trabajos realizados">
+        {gallery.map((item, index) => (
+          <figure class="group grid min-w-full snap-start overflow-hidden rounded-2xl bg-primary-deep shadow-sm lg:grid-cols-[1.45fr_.55fr]" data-carousel-slide>
+            <div class="overflow-hidden bg-slate-200">
+              <img src={`${base}${item.src}`} width={item.width} height={item.height} loading="lazy" alt={item.alt} class="h-[25rem] w-full object-cover transition duration-500 group-hover:scale-[1.02] sm:h-[31rem] lg:h-[34rem]" />
+            </div>
+            <figcaption class="flex flex-col justify-end p-6 text-white sm:p-8 lg:p-10">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-secondary">{item.category}</span>
+              <p class="mt-2 text-2xl font-extrabold leading-tight">{item.title}</p>
+              <p class="mt-4 text-sm leading-relaxed text-white/65">Imagen real facilitada por Tejados y Reformas J&amp;I.</p>
+              <p class="mt-6 text-xs font-bold text-white/45">Fotografía {index + 1} de {gallery.length}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="mt-3 flex items-center justify-between gap-4 sm:justify-center">
+        <button type="button" class="grid size-12 place-items-center rounded-full border border-slate-300 text-xl font-bold text-primary disabled:opacity-35 sm:hidden" aria-label="Ver fotografía anterior" aria-controls="work-carousel" data-carousel-prev>←</button>
+        <div class="flex justify-center gap-2" aria-label="Seleccionar fotografía">
+          {gallery.map((item, index) => <button type="button" class="size-2.5 rounded-full bg-slate-300 transition data-[active=true]:w-7 data-[active=true]:bg-secondary" aria-label={`Ver ${item.title}`} data-carousel-dot={index} data-active={index === 0 ? 'true' : 'false'}></button>)}
+        </div>
+        <button type="button" class="grid size-12 place-items-center rounded-full border border-slate-300 text-xl font-bold text-primary disabled:opacity-35 sm:hidden" aria-label="Ver fotografía siguiente" aria-controls="work-carousel" data-carousel-next>→</button>
+      </div>
+    </div>
+    <p class="mt-5 text-sm text-muted">Todas las fotografías del carrusel han sido facilitadas por Tejados y Reformas J&amp;I. El cartel y el material de marca no se presentan como trabajos realizados.</p>
   </div>
 </section>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+  const track = carousel?.querySelector<HTMLElement>('.carousel-track');
+  const slides = Array.from(carousel?.querySelectorAll<HTMLElement>('[data-carousel-slide]') ?? []);
+  const dots = Array.from(carousel?.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]') ?? []);
+  const scope = carousel?.parentElement;
+  const previousButtons = Array.from(scope?.querySelectorAll<HTMLButtonElement>('[data-carousel-prev]') ?? []);
+  const nextButtons = Array.from(scope?.querySelectorAll<HTMLButtonElement>('[data-carousel-next]') ?? []);
+  let activeIndex = 0;
+  let scrollFrame = 0;
+
+  const updateControls = (index: number) => {
+    activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+    dots.forEach((dot, dotIndex) => dot.dataset.active = String(dotIndex === activeIndex));
+    previousButtons.forEach((button) => button.disabled = activeIndex === 0);
+    nextButtons.forEach((button) => button.disabled = activeIndex === slides.length - 1);
+  };
+
+  const goTo = (index: number) => {
+    const target = slides[Math.max(0, Math.min(index, slides.length - 1))];
+    if (!target) return;
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+    updateControls(slides.indexOf(target));
+  };
+
+  previousButtons.forEach((button) => button.addEventListener('click', () => goTo(activeIndex - 1)));
+  nextButtons.forEach((button) => button.addEventListener('click', () => goTo(activeIndex + 1)));
+  dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.carouselDot))));
+  track?.addEventListener('scroll', () => {
+    window.cancelAnimationFrame(scrollFrame);
+    scrollFrame = window.requestAnimationFrame(() => {
+      if (!track) return;
+      const closest = slides.reduce((best, slide, index) => Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? index : best, 0);
+      updateControls(closest);
+    });
+  }, { passive: true });
+  updateControls(0);
+</script>
