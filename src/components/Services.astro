@@ -1,0 +1,22 @@
+---
+import { services } from '@/data/services';
+import Icon from './Icon.astro';
+---
+<section id="servicios" class="section-pad bg-white">
+  <div class="container-shell">
+    <p class="eyebrow">Qué hacemos</p>
+    <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <h2 class="section-title">Soluciones para cuidar y mejorar tu vivienda</h2>
+      <p class="section-copy md:max-w-md">Explícanos qué necesitas y valoraremos las características concretas del trabajo.</p>
+    </div>
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service, index) => (
+        <article class:list={["group rounded-2xl border p-6 transition hover:-translate-y-1 hover:shadow-xl", index === 0 ? "border-secondary/30 bg-primary text-white lg:col-span-1" : "border-slate-200 bg-cloud hover:border-secondary/40"]}>
+          <div class:list={["grid size-12 place-items-center rounded-xl", index === 0 ? "bg-secondary text-primary-deep" : "bg-white text-primary shadow-sm"]}><Icon name={service.icon} class="size-7" /></div>
+          <h3 class:list={["mt-5 text-xl font-extrabold", index === 0 ? "text-white" : "text-primary-deep"]}>{service.title}</h3>
+          <p class:list={["mt-3 leading-relaxed", index === 0 ? "text-white/75" : "text-muted"]}>{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

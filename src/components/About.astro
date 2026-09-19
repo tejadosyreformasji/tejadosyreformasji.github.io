@@ -1,0 +1,24 @@
+---
+import { business, whatsappUrl } from '@/data/business';
+import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL;
+---
+<section id="nosotros" class="section-pad overflow-hidden bg-cloud">
+  <div class="container-shell grid items-center gap-12 lg:grid-cols-[.92fr_1.08fr]">
+    <div class="relative">
+      <div class="absolute -left-5 -top-5 size-28 rounded-2xl border-2 border-secondary/30"></div>
+      <img src={`${base}images/projects/retejo-tradicional.webp`} width="675" height="1200" loading="lazy" alt="Detalle de un trabajo de retejo tradicional realizado por J&I" class="relative h-[30rem] w-full rounded-2xl object-cover shadow-2xl sm:h-[36rem]" />
+      <div class="absolute -bottom-5 right-4 max-w-56 rounded-xl bg-primary p-5 text-white shadow-xl sm:right-[-1rem]"><p class="text-sm font-bold text-secondary">Trabajo cercano</p><p class="mt-1 text-lg font-extrabold">Atención directa de principio a fin</p></div>
+    </div>
+    <div>
+      <p class="eyebrow">Sobre nosotros</p>
+      <h2 class="section-title">Un trato claro para cada trabajo</h2>
+      <p class="section-copy">En {business.name} realizamos trabajos de construcción y reforma en Palencia y alrededores. Escuchamos lo que necesitas, estudiamos las características del espacio y preparamos un presupuesto adaptado al trabajo.</p>
+      <p class="section-copy">Apostamos por una atención directa, cercana y profesional, tanto en trabajos de tejado como en reformas, alicatados, pintura, albañilería o pladur.</p>
+      <ul class="mt-7 grid gap-3 sm:grid-cols-2" aria-label="Nuestros valores">
+        {['Atención directa', 'Trabajo profesional', 'Trato cercano', 'Propuesta adaptada'].map((item) => <li class="flex items-center gap-3 font-bold text-primary-deep"><span class="grid size-7 place-items-center rounded-full bg-secondary/15 text-secondary-dark"><Icon name="check" class="size-4" /></span>{item}</li>)}
+      </ul>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary mt-9"><Icon name="whatsapp" class="size-5" /> Cuéntanos qué necesitas</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Hero from '@/components/Hero.astro';
+import Services from '@/components/Services.astro';
+import About from '@/components/About.astro';
+import Gallery from '@/components/Gallery.astro';
+import WorkProcess from '@/components/WorkProcess.astro';
+import ContactCTA from '@/components/ContactCTA.astro';
+import Contact from '@/components/Contact.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import Footer from '@/components/Footer.astro';
+---
+<Layout>
+  <Navbar />
+  <main id="contenido">
+    <Hero />
+    <Services />
+    <About />
+    <ContactCTA />
+    <Gallery />
+    <WorkProcess />
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

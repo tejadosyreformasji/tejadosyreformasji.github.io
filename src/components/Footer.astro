@@ -1,0 +1,13 @@
+---
+import { business, whatsappUrl } from '@/data/business';
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+---
+<footer class="bg-[#031d31] pb-24 pt-14 text-white sm:pb-8">
+  <div class="container-shell grid gap-10 border-b border-white/10 pb-10 md:grid-cols-3">
+    <div><p class="text-xl font-black">Tejados y Reformas <span class="text-secondary">J&amp;I</span></p><p class="mt-4 max-w-xs text-sm leading-relaxed text-white/60">Tejados, impermeabilización y reformas en Palencia y alrededores.</p></div>
+    <div><p class="font-extrabold">Servicios</p><ul class="mt-4 space-y-2 text-sm text-white/65"><li>Tejados e impermeabilización</li><li>Reformas y albañilería</li><li>Alicatados, pintura y pladur</li></ul></div>
+    <div><p class="font-extrabold">Contacto</p><a class="mt-4 block text-lg font-bold text-secondary" href={business.phone.href}>{business.phone.display}</a><a class="mt-2 inline-block text-sm font-semibold text-white/70 hover:text-white" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a><p class="mt-3 text-sm text-white/60">Palencia, España</p></div>
+  </div>
+  <div class="container-shell flex flex-col gap-3 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between"><p>© {year} {business.name}</p><nav class="flex gap-5" aria-label="Enlaces legales"><a class="hover:text-white" href={`${base}aviso-legal/`}>Aviso legal</a><a class="hover:text-white" href={`${base}privacidad/`}>Privacidad</a></nav></div>
+</footer>

@@ -1,0 +1,50 @@
+---
+import { business, whatsappUrl } from '@/data/business';
+import Icon from './Icon.astro';
+const links = [
+  ['Inicio', '#inicio'], ['Servicios', '#servicios'], ['Nosotros', '#nosotros'], ['Trabajos', '#trabajos'], ['Contacto', '#contacto'],
+];
+---
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-primary-deep/95 text-white shadow-lg backdrop-blur" data-header>
+  <nav class="container-shell flex min-h-20 items-center justify-between gap-4" aria-label="Navegación principal">
+    <a href="#inicio" class="flex items-center gap-3 rounded-sm font-extrabold leading-tight" aria-label={`${business.name}, ir al inicio`}>
+      <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary text-sm font-black text-primary-deep">J&amp;I</span>
+      <span class="max-w-44 text-[.95rem] sm:max-w-none sm:text-base">Tejados y Reformas <span class="text-secondary">J&amp;I</span></span>
+    </a>
+    <div class="hidden items-center gap-1 lg:flex">
+      {links.map(([label, href]) => <a class="rounded-md px-3 py-2 text-sm font-semibold text-white/85 hover:bg-white/10 hover:text-white" href={href}>{label}</a>)}
+    </div>
+    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary hidden lg:inline-flex" aria-label="Pedir presupuesto por WhatsApp">
+      <Icon name="whatsapp" class="size-5" /> Pedir presupuesto
+    </a>
+    <button type="button" class="grid size-12 place-items-center rounded-lg border border-white/25 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" data-menu-button>
+      <span class="relative h-4 w-6" aria-hidden="true"><span class="absolute left-0 top-0 h-0.5 w-6 bg-white transition"></span><span class="absolute left-0 top-[7px] h-0.5 w-6 bg-white transition"></span><span class="absolute bottom-0 left-0 h-0.5 w-6 bg-white transition"></span></span>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-primary-deep px-4 pb-5 lg:hidden" data-mobile-menu>
+    <div class="container-shell flex flex-col pt-3">
+      {links.map(([label, href]) => <a class="border-b border-white/10 px-2 py-3.5 font-bold" href={href}>{label}</a>)}
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary mt-4"><Icon name="whatsapp" class="size-5" /> Pedir presupuesto</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector('[data-menu-button]');
+  const menu = document.querySelector('[data-mobile-menu]');
+  const closeMenu = () => {
+    button?.setAttribute('aria-expanded', 'false');
+    button?.setAttribute('aria-label', 'Abrir menú');
+    menu?.classList.add('hidden');
+    document.body.classList.remove('menu-open');
+  };
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    button.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+    menu?.classList.toggle('hidden');
+    document.body.classList.toggle('menu-open', !open);
+  });
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) closeMenu(); });
+</script>

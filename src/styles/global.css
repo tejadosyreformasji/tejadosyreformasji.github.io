@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #073b64;
+  --color-primary-deep: #052b49;
+  --color-secondary: #08a9e0;
+  --color-secondary-dark: #067faa;
+  --color-accent: #0a2c8b;
+  --color-ink: #111827;
+  --color-muted: #5f6b7a;
+  --color-cloud: #f3f6f8;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+html { scroll-padding-top: 6rem; }
+body { margin: 0; background: #fff; color: var(--color-ink); font-family: var(--font-sans); }
+body.menu-open { overflow: hidden; }
+* { box-sizing: border-box; }
+img { max-width: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+.container-shell { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.section-pad { padding-block: clamp(4rem, 8vw, 7rem); }
+.eyebrow { color: var(--color-secondary-dark); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.section-title { margin-top: .75rem; max-width: 17ch; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 850; line-height: 1.02; letter-spacing: -.035em; color: var(--color-primary-deep); }
+.section-copy { margin-top: 1rem; max-width: 42rem; color: var(--color-muted); font-size: 1.05rem; line-height: 1.75; }
+.button-primary, .button-secondary, .button-light {
+  display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: .65rem;
+  border-radius: .75rem; padding: .8rem 1.2rem; font-weight: 800; transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+.button-primary { background: var(--color-secondary); color: #03243a; }
+.button-primary:hover { background: #38bce9; transform: translateY(-2px); }
+.button-secondary { border: 1px solid rgb(255 255 255 / .55); color: #fff; background: rgb(255 255 255 / .08); }
+.button-secondary:hover { background: rgb(255 255 255 / .16); transform: translateY(-2px); }
+.button-light { background: #fff; color: var(--color-primary); }
+.button-light:hover { background: #eefaff; transform: translateY(-2px); }
+.skip-link { position: fixed; z-index: 100; left: 1rem; top: -5rem; background: #fff; color: var(--color-primary); padding: .8rem 1rem; border-radius: .5rem; font-weight: 800; }
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

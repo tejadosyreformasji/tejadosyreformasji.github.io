@@ -1,0 +1,18 @@
+---
+interface Props { name: string; class?: string; }
+const { name, class: className = 'size-6' } = Astro.props;
+const paths: Record<string, string> = {
+  roof: 'M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9 19.5v-6h6v6',
+  renovation: 'M14.5 6.5 17.5 3.5a4 4 0 0 1 3 5l-3 3-3-1-1-3ZM13.5 8.5 4 18l2 2 9.5-9.5',
+  tiles: 'M4 4h16v16H4zM4 10h16M10 4v16M15 10v10',
+  paint: 'M5 4h11v4H5zM16 6h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-6v3M12 14v7H9v-7z',
+  brick: 'M3 5h18v14H3zM3 10h18M3 15h18M8 5v5M16 5v5M11 10v5M7 15v4M17 15v4',
+  plasterboard: 'M5 3h14v18H5zM9 3v18M15 3v18M5 9h14M5 15h14',
+  phone: 'M6.6 3h3l1.5 4-2 1.6a16 16 0 0 0 6.3 6.3l1.6-2 4 1.5v3c0 2-1.6 3.6-3.6 3.6C9.4 21 3 14.6 3 6.6 3 4.6 4.6 3 6.6 3Z',
+  whatsapp: 'M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.6Zm-11-4.1c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.3 5.2 4.5 2.6 1 3.1.8 3.7.7.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.7-.5l-2.1-1c-.3-.1-.6-.2-.8.2l-1 1.2c-.2.2-.4.3-.7.1a7 7 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.2Z',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  location: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Zm-8 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  check: 'm5 12 4 4L19 6',
+};
+---
+<svg class={className} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={paths[name]} /></svg>

@@ -1,0 +1,25 @@
+---
+import { business, whatsappUrl } from '@/data/business';
+import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL;
+---
+<section id="inicio" class="relative isolate min-h-[46rem] overflow-hidden bg-primary-deep pt-20 text-white lg:min-h-[48rem]">
+  <img src={`${base}images/projects/trabajo-cubierta-chapa-hero.webp`} width="1440" height="960" alt="Profesionales de Tejados y Reformas J&I trabajando sobre una cubierta" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center]" />
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,25,43,.96)_0%,rgba(3,34,57,.88)_44%,rgba(3,34,57,.35)_76%,rgba(3,34,57,.55)_100%)]"></div>
+  <div class="container-shell flex min-h-[calc(46rem-5rem)] items-center py-16 lg:min-h-[calc(48rem-5rem)]">
+    <div class="max-w-3xl">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-bold backdrop-blur"><Icon name="location" class="size-4 text-secondary" /> Palencia y alrededores</p>
+      <h1 class="max-w-[12ch] text-5xl font-black leading-[.96] tracking-[-.045em] sm:text-6xl lg:text-7xl">Tejados y reformas en <span class="text-secondary">Palencia</span></h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">Trabajos de tejados, impermeabilización, reformas, pintura, alicatados y pladur en Palencia y alrededores.</p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary"><Icon name="whatsapp" class="size-5" /> Pedir presupuesto</a>
+        <a href="#servicios" class="button-secondary">Ver servicios <Icon name="arrow" class="size-5" /></a>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-white/80">
+        <a href={business.phone.href} class="inline-flex min-h-11 items-center gap-2 hover:text-white"><Icon name="phone" class="size-5 text-secondary" /> {business.phone.international}</a>
+        <span class="inline-flex items-center gap-2"><Icon name="check" class="size-5 text-secondary" /> Atención directa</span>
+      </div>
+    </div>
+  </div>
+  <p class="absolute bottom-3 right-4 rounded bg-primary-deep/75 px-2 py-1 text-[.65rem] font-semibold text-white/75">Fotografía de un trabajo realizado</p>
+</section>
