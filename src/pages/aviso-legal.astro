@@ -20,6 +20,8 @@ import { siteBase as base } from '@/data/paths';
       <section class="mt-10">
         <h2 class="text-2xl font-extrabold text-primary-deep">1. Titular del sitio</h2>
         <dl class="mt-5 grid gap-3 rounded-xl bg-cloud p-5 text-sm sm:grid-cols-[12rem_1fr]">
+          <dt class="font-bold text-primary-deep">Razón social</dt><dd>{business.legalName}</dd>
+          <dt class="font-bold text-primary-deep">NIF/CIF</dt><dd>{business.taxId}</dd>
           <dt class="font-bold text-primary-deep">Nombre comercial</dt><dd>{business.name}</dd>
           <dt class="font-bold text-primary-deep">Zona de actividad</dt><dd>{business.serviceArea}</dd>
           <dt class="font-bold text-primary-deep">Teléfono</dt><dd><a class="font-bold text-primary" href={business.phone.href}>{business.phone.international}</a></dd>

@@ -14,7 +14,8 @@ export const business = {
   },
   // PENDIENTE: confirmar si 617 438 780 sigue siendo un teléfono comercial activo.
   secondaryPhone: '617 438 780',
-  legalName: null,
+  legalName: 'TEJADOS Y REFORMAS JI SC',
+  taxId: 'J88958814',
   email: null,
   address: null,
   hours: null,
