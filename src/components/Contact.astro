@@ -16,7 +16,9 @@ import Icon from './Icon.astro';
     <address class="not-italic rounded-2xl bg-white p-7 shadow-xl sm:p-9">
       <p class="text-sm font-extrabold uppercase tracking-widest text-secondary-dark">Contacto directo</p>
       <a href={business.phone.href} class="mt-5 block text-3xl font-black tracking-tight text-primary-deep hover:text-secondary-dark sm:text-4xl">{business.phone.display}</a>
-      <p class="mt-2 text-muted">Teléfono y WhatsApp</p>
+      <p class="mt-2 text-muted">Teléfono principal</p>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="mt-5 block text-3xl font-black tracking-tight text-primary-deep hover:text-secondary-dark sm:text-4xl">{business.whatsapp.display}</a>
+      <p class="mt-2 text-muted">WhatsApp</p>
       <div class="my-7 h-px bg-slate-200"></div>
       <p class="flex items-center gap-3 font-bold text-primary-deep"><Icon name="location" class="size-6 text-secondary-dark" /> {business.serviceArea}</p>
       <p class="mt-5 text-sm leading-relaxed text-muted">Para solicitar información sobre un trabajo, utiliza el teléfono principal o escríbenos directamente por WhatsApp.</p>

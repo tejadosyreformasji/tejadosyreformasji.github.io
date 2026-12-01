@@ -17,6 +17,7 @@ import Icon from './Icon.astro';
       </div>
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-white/80">
         <a href={business.phone.href} class="inline-flex min-h-11 items-center gap-2 hover:text-white"><Icon name="phone" class="size-5 text-secondary" /> {business.phone.international}</a>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 hover:text-white"><Icon name="whatsapp" class="size-5 text-secondary" /> {business.whatsapp.international}</a>
         <span class="inline-flex items-center gap-2"><Icon name="check" class="size-5 text-secondary" /> Atención directa</span>
       </div>
     </div>
